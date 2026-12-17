@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavya Silks — 3D Saree Boutique | Peacock · Kanchipuram · Temple Silk</title>
+<meta name="description" content="An immersive 3D saree boutique. 88 handpicked silk sarees — Mayura Peacock, Kanchipuram Heritage and Temple Bridal. View in 3D, focus, and buy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a0a14'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23d4af37' font-family='Georgia'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#3d0c1e; --maroon2:#5c1530; --deep:#21060f;
+  --gold:#c9a24b; --gold-light:#e8cf8f; --gold-dark:#9a7a2e;
+  --ivory:#fff9f0; --cream:#fdf3e3; --ink:#2b1a20; --muted:#8a6f76;
+  --green:#1f7a4d; --card:#ffffff;
+  --shadow-soft:0 2px 6px rgba(61,12,30,.06),0 16px 36px rgba(61,12,30,.10);
+  --shadow-lift:0 4px 10px rgba(61,12,30,.08),0 24px 48px rgba(61,12,30,.16),0 40px 80px rgba(61,12,30,.12);
+  --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--ivory);color:var(--ink);overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Playfair Display',serif}
+
+/* ---------- announcement + header ---------- */
+.announce{background:linear-gradient(90deg,var(--deep),var(--maroon2),var(--deep));color:var(--gold-light);text-align:center;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px}
+.announce b{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:90;background:rgba(255,249,240,.86);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,162,75,.35)}
+.nav{max-width:1340px;margin:auto;display:flex;align-items:center;gap:22px;padding:14px 24px}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,var(--maroon2),var(--deep));display:grid;place-items:center;color:var(--gold-light);font-family:'Playfair Display',serif;font-size:26px;font-weight:700;box-shadow:0 8px 20px rgba(61,12,30,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.logo-name{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:.06em;color:var(--maroon);line-height:1}
+.logo-sub{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-dark);margin-top:3px}
+.searchbox{flex:1;display:flex;align-items:center;background:#fff;border:1px solid rgba(201,162,75,.5);border-radius:999px;padding:5px 6px 5px 18px;box-shadow:inset 0 2px 6px rgba(61,12,30,.05)}
+.searchbox input{flex:1;border:none;outline:none;font-family:inherit;font-size:15px;background:transparent;color:var(--ink);min-width:0}
+.searchbox input::placeholder{color:var(--muted)}
+.search-btn{background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;border-radius:999px;padding:9px 20px;font-weight:600;letter-spacing:.04em;transition:.25s}
+.search-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.navlinks{display:flex;gap:24px;font-size:14.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--maroon);font-weight:500}
+.navlinks a{position:relative;padding:4px 0}
+.navlinks a::after{content:'';position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold);transition:.3s}
+.navlinks a:hover::after{width:100%}
+.icon-btn{position:relative;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid rgba(201,162,75,.5);display:grid;place-items:center;font-size:19px;color:var(--maroon);transition:.25s;flex-shrink:0}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:999px;background:linear-gradient(135deg,#b81f4b,#7c1030);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;max-width:1340px;margin:auto;padding:56px 24px 30px;display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:center;min-height:640px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(700px 420px at 18% 20%,rgba(232,207,143,.35),transparent 60%),radial-gradient(800px 500px at 88% 70%,rgba(92,21,48,.10),transparent 60%);pointer-events:none}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.30em;text-transform:uppercase;color:var(--gold-dark);font-weight:600}
+.eyebrow::before,.eyebrow::after{content:'';width:34px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,6vw,78px);line-height:1.04;font-weight:700;color:var(--maroon);margin:20px 0 8px}
+.hero h1 em{font-style:italic;background:linear-gradient(120deg,var(--gold-dark),var(--gold-light) 45%,var(--maroon2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18.5px;line-height:1.65;color:#6d4a55;max-width:520px;font-weight:300}
+.hero-ctas{display:flex;gap:14px;margin:30px 0 34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 30px;font-size:15px;font-weight:600;letter-spacing:.05em;transition:.3s}
+.btn-gold{background:linear-gradient(135deg,var(--maroon2),var(--deep));color:var(--gold-light);box-shadow:0 14px 30px rgba(61,12,30,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(61,12,30,.4)}
+.btn-ghost{background:rgba(255,255,255,.7);border:1px solid var(--gold);color:var(--maroon)}
+.btn-ghost:hover{transform:translateY(-3px);background:#fff;box-shadow:var(--shadow-soft)}
+.hero-stats{display:flex;gap:36px;flex-wrap:wrap}
+.hstat b{font-family:'Playfair Display',serif;font-size:27px;color:var(--maroon);display:block;line-height:1}
+.hstat span{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* 3D carousel stage */
+.stage{position:relative;z-index:2;height:580px;perspective:1600px;transform-style:preserve-3d}
+.stage-floor{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:78%;height:90px;background:radial-gradient(ellipse at center,rgba(61,12,30,.28),transparent 70%);filter:blur(4px)}
+.slide3d{position:absolute;top:50%;left:50%;width:300px;height:440px;margin:-220px 0 0 -150px;border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(33,6,15,.45);transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s,filter .8s;cursor:pointer;border:3px solid rgba(255,255,255,.85);background:#ddd;transform-style:preserve-3d}
+.slide3d img{width:100%;height:100%;object-fit:cover}
+.slide3d .sheen{position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,35%),rgba(255,255,255,.38),transparent 55%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 48%,transparent 62%);pointer-events:none}
+.slide3d .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(21,3,9,.82));color:#fff;transform:translateZ(30px)}
+.slide3d .cap small{letter-spacing:.24em;text-transform:uppercase;color:var(--gold-light);font-size:10px}
+.slide3d .cap div{font-family:'Playfair Display',serif;font-size:19px;margin-top:3px}
+.stage-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:20;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid rgba(201,162,75,.6);color:var(--maroon);font-size:22px;box-shadow:var(--shadow-soft);transition:.25s}
+.stage-btn:hover{background:var(--maroon);color:var(--gold-light)}
+.stage-btn.prev{left:0}.stage-btn.next{right:0}
+.stage-dots{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20}
+.stage-dots button{width:9px;height:9px;border-radius:50%;background:rgba(61,12,30,.25);transition:.3s}
+.stage-dots button.on{background:var(--gold-dark);width:26px;border-radius:99px}
+.stage-hint{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);z-index:20;white-space:nowrap}
+
+/* marquee */
+.marquee{border-top:1px solid rgba(201,162,75,.45);border-bottom:1px solid rgba(201,162,75,.45);background:linear-gradient(90deg,rgba(61,12,30,.04),rgba(201,162,75,.10),rgba(61,12,30,.04));padding:15px 0;overflow:hidden;white-space:nowrap}
+.marquee-track{display:inline-block;animation:mq 34s linear infinite;font-family:'Playfair Display',serif;font-size:19px;color:var(--maroon2)}
+.marquee-track span{margin:0 26px}
+.marquee-track i{color:var(--gold);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{max-width:1340px;margin:auto;padding:74px 24px 10px}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head .eyebrow{justify-content:center}
+.sec-head h2{font-family:'Playfair Display',serif;font-size:clamp(32px,4.4vw,50px);color:var(--maroon);margin:12px 0 8px}
+.sec-head p{color:var(--muted);font-size:17px;font-weight:300;max-width:620px;margin:auto}
+
+/* collections */
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;perspective:1400px}
+.coll-card{position:relative;border-radius:var(--radius);overflow:hidden;height:430px;cursor:pointer;box-shadow:var(--shadow-soft);transform-style:preserve-3d;transition:box-shadow .4s;background:var(--deep)}
+.coll-card:hover{box-shadow:var(--shadow-lift)}
+.coll-card img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.coll-card:hover img{transform:scale(1.08)}
+.coll-card .sheen{position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.coll-card:hover .sheen{opacity:1}
+.coll-info{position:absolute;left:0;right:0;bottom:0;padding:70px 26px 24px;background:linear-gradient(transparent,rgba(18,2,8,.88));color:#fff;transform:translateZ(40px);text-align:left}
+.coll-info small{letter-spacing:.26em;text-transform:uppercase;color:var(--gold-light);font-size:11px}
+.coll-info h3{font-family:'Playfair Display',serif;font-size:29px;margin:5px 0 6px}
+.coll-info p{font-size:14.5px;font-weight:300;color:rgba(255,255,255,.85)}
+.coll-info .go{display:inline-block;margin-top:13px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--gold-light);color:var(--gold-light);padding:9px 18px;border-radius:999px;transition:.3s}
+.coll-card:hover .go{background:var(--gold);color:#fff}
+
+/* ---------- shop (amazon-like) ---------- */
+.shop-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.pills{display:flex;gap:9px;flex-wrap:wrap}
+.pill{padding:10px 20px;border-radius:999px;border:1px solid rgba(201,162,75,.55);background:#fff;font-size:14px;font-weight:500;color:var(--maroon);transition:.25s}
+.pill:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft)}
+.pill.on{background:linear-gradient(135deg,var(--maroon2),var(--deep));color:var(--gold-light);border-color:transparent}
+.sortbox{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+select{font-family:inherit;font-size:14.5px;padding:10px 14px;border-radius:999px;border:1px solid rgba(201,162,75,.55);background:#fff;color:var(--maroon);outline:none;cursor:pointer}
+.results-line{font-size:14px;color:var(--muted);margin-bottom:18px}
+.results-line b{color:var(--maroon)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:26px;perspective:1500px}
+.card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-soft);transition:box-shadow .4s;transform-style:preserve-3d;position:relative;display:flex;flex-direction:column}
+.card:hover{box-shadow:var(--shadow-lift)}
+.card-img{position:relative;aspect-ratio:3/3.7;overflow:hidden;cursor:pointer;background:#f3e8d8}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.card:hover .card-img img{transform:scale(1.09)}
+.card-img .sheen{position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover .sheen{opacity:1}
+.off-badge{position:absolute;top:14px;left:14px;z-index:3;background:linear-gradient(135deg,#b81f4b,#7c1030);color:#fff;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.best-badge{position:absolute;top:14px;left:14px;z-index:3;background:linear-gradient(135deg,var(--gold-light),var(--gold));color:#3d2c05;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.wish-btn{position:absolute;top:12px;right:12px;z-index:4;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:18px;color:#b03a5b;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:.25s}
+.wish-btn:hover{transform:scale(1.12)}
+.wish-btn.on{background:#b81f4b;color:#fff}
+.card-actions{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;gap:9px;opacity:0;transform:translateY(12px);transition:.35s}
+.card:hover .card-actions{opacity:1;transform:translateY(0)}
+.mini-btn{flex:1;background:rgba(33,6,15,.88);backdrop-filter:blur(6px);color:var(--gold-light);padding:11px 8px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:.25s}
+.mini-btn:hover{background:var(--gold);color:#fff}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-coll{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-dark);font-weight:600}
+.card-name{font-family:'Playfair Display',serif;font-size:19px;line-height:1.3;color:var(--maroon);min-height:50px;cursor:pointer}
+.card-name:hover{color:var(--maroon2);text-decoration:underline;text-decoration-color:var(--gold)}
+.stars{color:#e8a317;font-size:14px;letter-spacing:1px}
+.stars span{color:var(--muted);font-size:12.5px;letter-spacing:0;margin-left:5px;font-family:'Jost',sans-serif}
+.price-row{display:flex;align-items:baseline;gap:9px;margin-top:2px}
+.price{font-size:24px;font-weight:700;color:var(--maroon)}
+.mrp{font-size:15px;color:var(--muted);text-decoration:line-through}
+.off{font-size:14px;font-weight:700;color:var(--green)}
+.delivery{font-size:13px;color:var(--muted)}
+.delivery b{color:var(--green);font-weight:600}
+.card-btns{display:flex;gap:10px;margin-top:auto;padding-top:12px}
+.add-btn{flex:1;padding:12px 8px;border-radius:999px;border:1.5px solid var(--gold-dark);color:var(--maroon);font-weight:600;font-size:14px;transition:.25s;background:#fff}
+.add-btn:hover{background:var(--cream);transform:translateY(-2px)}
+.buy-btn{flex:1;padding:12px 8px;border-radius:999px;background:linear-gradient(135deg,var(--maroon2),var(--deep));color:var(--gold-light);font-weight:600;font-size:14px;transition:.25s;box-shadow:0 8px 18px rgba(61,12,30,.3)}
+.buy-btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.empty-state{text-align:center;padding:70px 20px;color:var(--muted)}
+.empty-state h3{font-family:'Playfair Display',serif;font-size:28px;color:var(--maroon);margin-bottom:8px}
+.loadmore-wrap{text-align:center;margin:44px 0 8px}
+
+/* craft */
+.craft{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.craft-img{border-radius:24px;overflow:hidden;height:540px;box-shadow:var(--shadow-lift);position:relative;transform-style:preserve-3d}
+.craft-img img{width:100%;height:100%;object-fit:cover}
+.craft-copy h2{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,46px);color:var(--maroon);line-height:1.15;margin:12px 0 16px}
+.craft-copy p{font-size:17.5px;line-height:1.75;color:#6d4a55;font-weight:300;margin-bottom:16px}
+.craft-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.cp{background:#fff;border:1px solid rgba(201,162,75,.4);border-radius:16px;padding:18px;box-shadow:var(--shadow-soft)}
+.cp b{font-family:'Playfair Display',serif;color:var(--maroon);font-size:17px;display:block;margin-bottom:4px}
+.cp span{font-size:13.5px;color:var(--muted);line-height:1.5;display:block}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:#fff;border-radius:var(--radius);padding:30px 28px;box-shadow:var(--shadow-soft);border-top:4px solid var(--gold)}
+.rev p{font-family:'Playfair Display',serif;font-style:italic;font-size:18px;line-height:1.6;color:var(--maroon);margin:12px 0 16px}
+.rev-who{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rev-who b{color:var(--maroon);font-size:14px}
+
+/* footer */
+footer{background:linear-gradient(180deg,var(--deep),#17030a);color:#e9d9c8;margin-top:90px}
+.foot{max-width:1340px;margin:auto;padding:64px 24px 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot h4{font-family:'Playfair Display',serif;color:var(--gold-light);font-size:19px;margin-bottom:16px}
+.foot a{display:block;font-size:15px;color:#cbb4a8;padding:5px 0;font-weight:300;transition:.2s}
+.foot a:hover{color:var(--gold-light);transform:translateX(4px)}
+.foot p{font-weight:300;line-height:1.7;color:#cbb4a8;max-width:320px}
+.foot-bottom{border-top:1px solid rgba(232,207,143,.18);text-align:center;padding:20px;font-size:13px;color:#9a7f72;letter-spacing:.06em}
+
+/* ---------- overlays ---------- */
+.overlay-bg{position:fixed;inset:0;background:rgba(21,3,9,.62);backdrop-filter:blur(5px);z-index:120;opacity:0;pointer-events:none;transition:.35s}
+.overlay-bg.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:18px;pointer-events:none}
+.modal-box{background:var(--ivory);border-radius:24px;width:min(1020px,100%);max-height:92vh;overflow:auto;box-shadow:0 40px 100px rgba(0,0,0,.5);opacity:0;transform:translateY(34px) scale(.97);transition:.45s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.modal.on .modal-box{opacity:1;transform:none;pointer-events:auto}
+.modal-x{position:sticky;top:14px;float:right;margin:14px 14px 0 0;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid rgba(201,162,75,.5);font-size:18px;color:var(--maroon);z-index:5;box-shadow:var(--shadow-soft)}
+.qv{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.qv-view{padding:26px;perspective:1200px}
+.qv-stage{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/3.6;box-shadow:var(--shadow-lift);cursor:grab;transform-style:preserve-3d;background:#eee}
+.qv-stage:active{cursor:grabbing}
+.qv-stage img{width:100%;height:100%;object-fit:cover;transition:transform .5s;pointer-events:none}
+.qv-stage.zoom img{transform:scale(1.9)}
+.qv-stage .sheen{position:absolute;inset:0;background:radial-gradient(460px circle at var(--mx,50%) var(--my,35%),rgba(255,255,255,.42),transparent 55%),linear-gradient(115deg,transparent 32%,rgba(255,255,255,.16) 50%,transparent 66%);pointer-events:none}
+.qv-hint{text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.qv-info{padding:34px 34px 34px 6px}
+.qv-info h3{font-family:'Playfair Display',serif;font-size:31px;color:var(--maroon);line-height:1.2;margin:8px 0 10px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.spec div{background:#fff;border:1px solid rgba(201,162,75,.4);border-radius:13px;padding:12px 15px}
+.spec small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-dark);font-weight:600}
+.spec b{font-size:15px;color:var(--maroon)}
+.chip{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.2);vertical-align:-5px;margin-right:8px}
+.pin-row{display:flex;gap:10px;margin:16px 0}
+.pin-row input{flex:1;padding:13px 17px;border-radius:999px;border:1px solid rgba(201,162,75,.55);font-family:inherit;font-size:15px;outline:none;background:#fff;min-width:0}
+.pin-msg{font-size:14px;color:var(--green);min-height:20px}
+.qty{display:inline-flex;align-items:center;border:1px solid rgba(201,162,75,.6);border-radius:999px;background:#fff;overflow:hidden}
+.qty button{width:40px;height:42px;font-size:19px;color:var(--maroon)}
+.qty button:hover{background:var(--cream)}
+.qty b{min-width:30px;text-align:center}
+.qv-btns{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+
+/* cart drawer */
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100%);background:var(--ivory);z-index:140;transform:translateX(105%);transition:.45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.3)}
+.drawer.on{transform:none}
+.drawer-head{padding:22px 24px;border-bottom:1px solid rgba(201,162,75,.4);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--maroon)}
+.drawer-items{flex:1;overflow:auto;padding:18px 24px;display:flex;flex-direction:column;gap:16px}
+.cart-item{display:flex;gap:14px;background:#fff;border-radius:16px;padding:12px;box-shadow:var(--shadow-soft)}
+.cart-item img{width:72px;height:92px;object-fit:cover;border-radius:10px}
+.cart-item h5{font-family:'Playfair Display',serif;font-size:15px;color:var(--maroon);line-height:1.3}
+.cart-item .cp2{font-size:13px;color:var(--muted)}
+.cart-item .row{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.rm{font-size:12.5px;color:#b81f4b;font-weight:600}
+.drawer-foot{padding:20px 24px 26px;border-top:1px solid rgba(201,162,75,.4);background:#fff}
+.ship-progress{height:8px;border-radius:99px;background:#f0e3cc;overflow:hidden;margin:8px 0 4px}
+.ship-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-dark));transition:.5s}
+.total-row{display:flex;justify-content:space-between;font-size:15px;padding:4px 0;color:#6d4a55}
+.total-row.grand{font-size:20px;font-weight:700;color:var(--maroon);border-top:1px dashed rgba(201,162,75,.6);margin-top:8px;padding-top:12px}
+
+/* checkout */
+.checkout-box{width:min(760px,100%)}
+.co-body{padding:6px 38px 38px}
+.co-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:14px}
+.field label{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dark);font-weight:600;display:block;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:13px 16px;border-radius:13px;border:1px solid rgba(201,162,75,.55);background:#fff;font-family:inherit;font-size:15px;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--gold-dark);box-shadow:0 0 0 3px rgba(201,162,75,.18)}
+.field.full{grid-column:1/-1}
+.pay-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.pay-opt{border:1.5px solid rgba(201,162,75,.5);border-radius:14px;padding:15px;text-align:center;cursor:pointer;background:#fff;transition:.25s;font-weight:600;color:var(--maroon);font-size:14.5px}
+.pay-opt small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:3px}
+.pay-opt.on{border-color:var(--maroon2);background:var(--cream);box-shadow:var(--shadow-soft)}
+.err{font-size:13px;color:#b81f4b;min-height:18px;margin-top:8px}
+.success{text-align:center;padding:16px 34px 40px;position:relative;overflow:hidden}
+.success .big-check{width:92px;height:92px;margin:10px auto 18px;border-radius:50%;background:linear-gradient(145deg,var(--gold-light),var(--gold));display:grid;place-items:center;font-size:44px;color:#fff;box-shadow:0 18px 40px rgba(201,162,75,.5)}
+.success h3{font-family:'Playfair Display',serif;font-size:34px;color:var(--maroon)}
+.petal{position:absolute;top:-20px;width:12px;height:18px;border-radius:60% 0 60% 0;opacity:.9;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+
+/* ---------- FOCUS MODE ---------- */
+.focus-mode{position:fixed;inset:0;z-index:180;background:radial-gradient(1000px 700px at 50% 42%,var(--glow,#5c1530),#0d0207 72%);display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden}
+.focus-mode.on{display:flex}
+.focus-mode .f-bgimg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);transform:scale(1.3)}
+.focus-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;z-index:5}
+.focus-top .f-brand{letter-spacing:.34em;text-transform:uppercase;font-size:12px;color:var(--gold-light)}
+.focus-x{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:19px;backdrop-filter:blur(6px);transition:.25s}
+.focus-x:hover{background:var(--gold);transform:rotate(90deg)}
+.focus-stage{position:relative;z-index:3;height:min(62vh,560px);aspect-ratio:3/3.9;perspective:1400px}
+.focus-card{width:100%;height:100%;border-radius:20px;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.65),0 0 0 4px rgba(255,255,255,.14);animation:breathe 7s ease-in-out infinite;transform-style:preserve-3d;position:relative}
+@keyframes breathe{0%,100%{transform:scale(1) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}50%{transform:scale(1.035) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}
+.focus-card img{width:100%;height:100%;object-fit:cover}
+.focus-card .sheen{position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,35%),rgba(255,255,255,.32),transparent 55%);pointer-events:none}
+.focus-word{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(19px,2.6vw,27px);color:var(--gold-light);margin-top:26px;z-index:3;min-height:38px;text-align:center;padding:0 20px}
+.focus-info{text-align:center;z-index:3;padding:0 20px}
+.focus-info small{letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.65);font-size:11px}
+.focus-info h3{font-family:'Playfair Display',serif;font-size:clamp(24px,3.4vw,38px);margin:6px 0}
+.focus-info .fp{font-size:19px;color:var(--gold-light)}
+.focus-info .fp s{color:rgba(255,255,255,.5);font-size:15px;margin-right:9px}
+.focus-btns{display:flex;gap:12px;margin-top:18px;justify-content:center;flex-wrap:wrap;position:relative;z-index:3}
+.focus-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:26px;backdrop-filter:blur(6px);transition:.25s}
+.focus-nav:hover{background:var(--gold);color:#fff}
+.focus-nav.l{left:26px}.focus-nav.r{right:26px}
+.focus-count{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);letter-spacing:.3em;font-size:12px;color:rgba(255,255,255,.6);z-index:5}
+.focus-dim-note{position:absolute;bottom:24px;right:28px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);z-index:5}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--deep);color:var(--gold-light);padding:15px 26px;border-radius:999px;font-size:15px;z-index:300;box-shadow:0 18px 40px rgba(0,0,0,.4);transition:.45s cubic-bezier(.22,1,.36,1);max-width:92vw;text-align:center;border:1px solid rgba(232,207,143,.4)}
+.toast.on{transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1020px){
+  .hero{grid-template-columns:1fr;padding-top:36px;min-height:auto}
+  .stage{height:500px}
+  .coll-grid,.rev-grid,.craft{grid-template-columns:1fr}
+  .craft-img{height:420px}
+  .qv{grid-template-columns:1fr}
+  .qv-info{padding:6px 26px 30px}
+  .foot{grid-template-columns:1fr 1fr}
+  .navlinks{display:none}
+}
+@media(max-width:640px){
+  .nav{gap:10px;padding:12px 14px}
+  .search-btn{padding:9px 13px}
+  .slide3d{width:230px;height:340px;margin:-170px 0 0 -115px}
+  .stage{height:430px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .card-name{font-size:16px;min-height:44px}
+  .price{font-size:19px}
+  .card-btns{flex-direction:column}
+  .co-grid,.pay-opts{grid-template-columns:1fr}
+  .co-body{padding:6px 20px 26px}
+  .focus-nav{width:46px;height:46px}
+  .focus-nav.l{left:10px}.focus-nav.r{right:10px}
+  .stage-btn.prev{left:-4px}.stage-btn.next{right:-4px}
+  section{padding:54px 16px 6px}
+  .hero{padding:36px 16px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">✦ &nbsp;Free shipping above ₹2,999 &nbsp;·&nbsp; <b>Cash on Delivery</b> available &nbsp;·&nbsp; Handpicked in Elampillai, Tamil Nadu &nbsp;✦</div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">
+      <div class="logo-mark">K</div>
+      <div><div class="logo-name">KAVYA</div><div class="logo-sub">Silks · Sarees</div></div>
+    </a>
+    <form class="searchbox" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search peacock, pink, Kanchipuram…" aria-label="Search sarees">
+      <button class="search-btn" type="submit">Search</button>
+    </form>
+    <nav class="navlinks">
+      <a href="#collections">Collections</a>
+      <a href="#shop">Shop</a>
+      <a href="#craft">Craft</a>
+    </nav>
+    <button class="icon-btn" id="wishHeaderBtn" aria-label="Wishlist">♡<span class="badge" id="wishBadge" style="display:none">0</span></button>
+    <button class="icon-btn" id="cartBtn" aria-label="Cart">🛍<span class="badge" id="cartBadge" style="display:none">0</span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <canvas id="dust"></canvas>
+  <div class="hero-copy">
+    <div class="eyebrow">A distraction-free boutique</div>
+    <h1>One saree.<br>One moment.<br><em>Nothing else.</em></h1>
+    <p>No noise. No rushing. Just you and the silk — seen slowly, in rich living 3D, the way it deserves to be seen. Breathe in. Find the one.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#shop">Explore 88 Sarees ↓</a>
+      <button class="btn btn-ghost" id="heroFocusBtn">◎ &nbsp;Enter Focus Mode</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>88</b><span>Silk sarees</span></div>
+      <div class="hstat"><b>3</b><span>Collections</span></div>
+      <div class="hstat"><b>4.8★</b><span>Customer love</span></div>
+      <div class="hstat"><b>COD</b><span>Pay at door</span></div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="stage-hint">✦ &nbsp;Drag the moment &nbsp;✦</div>
+    <div class="stage-floor"></div>
+    <div id="slides"></div>
+    <button class="stage-btn prev" id="stagePrev" aria-label="Previous">‹</button>
+    <button class="stage-btn next" id="stageNext" aria-label="Next">›</button>
+    <div class="stage-dots" id="stageDots"></div>
+  </div>
+</div>
+
+<div class="marquee"><div class="marquee-track" id="mqTrack"></div></div>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Three worlds of silk</div>
+    <h2>Choose your collection</h2>
+    <p>Every fold photographed in real light. Move your cursor across a saree and watch the silk sheen follow you.</p>
+  </div>
+  <div class="coll-grid">
+    <article class="coll-card tilt reveal" data-coll="Mayura Peacock">
+      <img src="images/saree-001.jpg" alt="Mayura Peacock saree" loading="lazy">
+      <div class="sheen"></div>
+      <div class="coll-info"><small>38 sarees · Soft silk tissue</small><h3>Mayura Peacock</h3><p>Peacocks in full plumage, woven light as morning mist.</p><span class="go">View collection →</span></div>
+    </article>
+    <article class="coll-card tilt reveal" data-coll="Kanchipuram Heritage">
+      <img src="images/saree-040.jpg" alt="Kanchipuram Heritage saree" loading="lazy">
+      <div class="sheen"></div>
+      <div class="coll-info"><small>33 sarees · Copper zari border</small><h3>Kanchipuram Heritage</h3><p>Temple borders, paisley medallions, colour that commands a room.</p><span class="go">View collection →</span></div>
+    </article>
+    <article class="coll-card tilt reveal" data-coll="Temple Bridal">
+      <img src="images/saree-080.jpg" alt="Temple Bridal saree" loading="lazy">
+      <div class="sheen"></div>
+      <div class="coll-info"><small>17 sarees · Bridal silk blend</small><h3>Temple Bridal</h3><p>Grand pallus and tasselled trails made for the big day.</p><span class="go">View collection →</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="sec-head reveal">
+    <div class="eyebrow">The boutique floor</div>
+    <h2>All 88 sarees</h2>
+    <p>Like your favourite marketplace — search, filter, compare — but calmer, richer, and made of real silk light.</p>
+  </div>
+  <div class="shop-tools">
+    <div class="pills" id="pills">
+      <button class="pill on" data-f="All">All Sarees</button>
+      <button class="pill" data-f="Mayura Peacock">Mayura Peacock</button>
+      <button class="pill" data-f="Kanchipuram Heritage">Kanchipuram Heritage</button>
+      <button class="pill" data-f="Temple Bridal">Temple Bridal</button>
+      <button class="pill" data-f="Wishlist">♡ Wishlist</button>
+    </div>
+    <div class="sortbox">
+      <label for="sortSel">Sort</label>
+      <select id="sortSel">
+        <option value="feat">Featured</option>
+        <option value="low">Price · Low to High</option>
+        <option value="high">Price · High to Low</option>
+        <option value="rate">Top Rated</option>
+        <option value="off">Biggest Discount</option>
+      </select>
+    </div>
+  </div>
+  <div class="results-line" id="resultsLine"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <h3>Nothing here… yet</h3><p>No saree matches that search. Try “pink”, “peacock” or “gold”.</p><br>
+    <button class="btn btn-gold" id="clearSearch">Clear search</button>
+  </div>
+  <div class="loadmore-wrap"><button class="btn btn-ghost" id="loadMoreBtn">Show more sarees ↓</button></div>
+</section>
+
+<!-- CRAFT -->
+<section id="craft">
+  <div class="craft">
+    <div class="craft-img tilt reveal"><img src="images/saree-082.jpg" alt="Temple bridal silk saree with tasselled pallu" loading="lazy"><div class="sheen" style="position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,40%),rgba(255,255,255,.25),transparent 55%);pointer-events:none"></div></div>
+    <div class="craft-copy reveal">
+      <div class="eyebrow">From Elampillai, Tamil Nadu</div>
+      <h2>Woven slowly.<br>Seen slowly.</h2>
+      <p>These sarees come from Elampillai — a town where looms still speak. The peacock motifs, the copper zari borders, the tasselled pallus: each piece is photographed exactly as it rests in hand, on marble, among roses.</p>
+      <p>That is why this boutique is built for focus. One saree at a time, in living 3D, with nothing shouting around it.</p>
+      <div class="craft-points">
+        <div class="cp"><b>5.5 m + blouse</b><span>Full-length saree with matching blouse piece in every pack.</span></div>
+        <div class="cp"><b>Real photos</b><span>What you see is the exact saree that ships to you.</span></div>
+        <div class="cp"><b>Free shipping ₹2,999+</b><span>Insured, tracked delivery across India in 3–5 days.</span></div>
+        <div class="cp"><b>Easy 7-day exchange</b><span>Colour not right? Exchange it, calmly, no questions.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Words from our women</div>
+    <h2>Loved, worn, remembered</h2>
+  </div>
+  <div class="rev-grid">
+    <div class="rev reveal"><div class="stars">★★★★★</div><p>“The peacock saree stopped me mid-scroll. In Focus Mode I could simply sit with it — it felt like holding silk, not a photo.”</p><div class="rev-who"><b>Meenakshi R.</b> · Chennai · Verified buyer</div></div>
+    <div class="rev reveal"><div class="stars">★★★★★</div><p>“Ordered the rani pink Kanchipuram on COD. It arrived in three days and the zari border glows exactly like the 3D view promised.”</p><div class="rev-who"><b>Divya S.</b> · Coimbatore · Verified buyer</div></div>
+    <div class="rev reveal"><div class="stars">★★★★★</div><p>“Wore the temple bridal saree to my cousin’s wedding. Three strangers asked where it was from. Enough said.”</p><div class="rev-who"><b>Anitha K.</b> · Madurai · Verified buyer</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div>
+      <div class="logo" style="margin-bottom:16px"><div class="logo-mark">K</div><div><div class="logo-name" style="color:#fff">KAVYA</div><div class="logo-sub">Silks · Sarees</div></div></div>
+      <p>A calm, 3D saree boutique from Elampillai, Tamil Nadu. 88 silk sarees, three collections, one unhurried moment at a time.</p>
+    </div>
+    <div><h4>Shop</h4><a href="#shop" data-goto="Mayura Peacock">Mayura Peacock</a><a href="#shop" data-goto="Kanchipuram Heritage">Kanchipuram Heritage</a><a href="#shop" data-goto="Temple Bridal">Temple Bridal</a><a href="#collections">All collections</a></div>
+    <div><h4>Help</h4><a href="#craft">Shipping &amp; delivery</a><a href="#craft">7-day exchange</a><a href="#craft">Cash on Delivery</a><a href="#reviews">Customer words</a></div>
+    <div><h4>Talk to us</h4><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp · +91 98765 43210</a><a href="mailto:hello@kavyasilks.in">hello@kavyasilks.in</a><a href="#craft">Elampillai, Tamil Nadu</a></div>
+  </div>
+  <div class="foot-bottom">© 2026 Kavya Silks · Woven in Tamil Nadu · Prices include GST · Demo checkout — no real payment is taken</div>
+</footer>
+
+<!-- QUICK VIEW -->
+<div class="overlay-bg" id="qvBg"></div>
+<div class="modal" id="qvModal">
+  <div class="modal-box">
+    <button class="modal-x" data-close aria-label="Close">✕</button>
+    <div class="qv">
+      <div class="qv-view">
+        <div class="qv-stage tilt-stage" id="qvStage"><img id="qvImg" alt="Saree"><div class="sheen"></div></div>
+        <div class="qv-hint">Move to feel the silk sheen · Click image to zoom</div>
+      </div>
+      <div class="qv-info" id="qvInfo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="overlay-bg" id="cartBg"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your basket 🛍</h3><button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button></div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- CHECKOUT -->
+<div class="overlay-bg" id="coBg"></div>
+<div class="modal" id="coModal">
+  <div class="modal-box checkout-box">
+    <button class="modal-x" data-close aria-label="Close">✕</button>
+    <div id="coMain">
+      <div style="padding:26px 38px 0"><div class="eyebrow">Secure checkout</div><h3 class="serif" style="font-size:30px;color:var(--maroon);margin-top:8px">Almost yours</h3><div id="coSummary" style="color:var(--muted);margin-top:6px;font-size:15px"></div></div>
+      <form class="co-body" id="coForm" novalidate>
+        <div class="co-grid">
+          <div class="field"><label>Full name</label><input id="fName" placeholder="e.g. Priya Sharma"></div>
+          <div class="field"><label>Phone (10-digit)</label><input id="fPhone" inputmode="numeric" maxlength="10" placeholder="98765 43210"></div>
+          <div class="field full"><label>Delivery address</label><textarea id="fAddr" rows="2" placeholder="House no, street, area"></textarea></div>
+          <div class="field"><label>City</label><input id="fCity" placeholder="Chennai"></div>
+          <div class="field"><label>Pincode</label><input id="fPin" inputmode="numeric" maxlength="6" placeholder="600001"></div>
+        </div>
+        <div class="field" style="margin-top:18px"><label>How would you like to pay?</label>
+          <div class="pay-opts" id="payOpts">
+            <div class="pay-opt on" data-pay="Cash on Delivery">Cash on Delivery<small>Pay at your door</small></div>
+            <div class="pay-opt" data-pay="UPI">UPI<small>GPay · PhonePe · Paytm</small></div>
+            <div class="pay-opt" data-pay="Card">Card<small>Credit / debit</small></div>
+          </div>
+        </div>
+        <div class="err" id="coErr"></div>
+        <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center" id="placeBtn">Place order</button>
+        <p style="text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px">Demo checkout — no real payment is charged.</p>
+      </form>
+    </div>
+    <div id="coSuccess" style="display:none"></div>
+  </div>
+</div>
+
+<!-- FOCUS MODE -->
+<div class="focus-mode" id="focusMode" role="dialog" aria-label="Focus mode">
+  <div class="f-bgimg" id="focusBg"></div>
+  <div class="focus-top">
+    <div class="f-brand">Kavya · Focus</div>
+    <button class="focus-x" id="focusClose" aria-label="Exit focus mode">✕</button>
+  </div>
+  <button class="focus-nav l" id="focusPrev" aria-label="Previous saree">‹</button>
+  <div class="focus-stage" id="focusStage">
+    <div class="focus-card" id="focusCard"><img id="focusImg" alt="Focused saree"><div class="sheen"></div></div>
+  </div>
+  <button class="focus-nav r" id="focusNext" aria-label="Next saree">›</button>
+  <div class="focus-word" id="focusWord">Breathe in…</div>
+  <div class="focus-info">
+    <small id="focusColl"></small><h3 id="focusName"></h3>
+    <div class="fp" id="focusPrice"></div>
+  </div>
+  <div class="focus-btns">
+    <button class="btn btn-gold" id="focusAdd">Add to basket</button>
+    <button class="btn" id="focusBuy" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff">Buy now</button>
+  </div>
+  <div class="focus-count" id="focusCount"></div>
+  <div class="focus-dim-note">Esc to return · ← → to wander</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [{"id": "KS001", "n": 1, "img": "images/saree-001.jpg", "name": "Luminous Pista Green Peacock Soft-Silk Saree", "colour": "Pista Green", "hex": "#a8bf8f", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2999, "mrp": 5999, "rating": 4.3, "reviews": 178, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS002", "n": 2, "img": "images/saree-002.jpg", "name": "Glorious Crimson Red Peacock Soft-Silk Saree", "colour": "Crimson Red", "hex": "#9d404a", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 3999, "mrp": 5999, "rating": 4.4, "reviews": 90, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS003", "n": 3, "img": "images/saree-003.jpg", "name": "Imperial Temple Gold Peacock Soft-Silk Saree", "colour": "Temple Gold", "hex": "#996c43", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6499, "mrp": 11399, "rating": 4.4, "reviews": 254, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS004", "n": 4, "img": "images/saree-004.jpg", "name": "Regal Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#405569", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2499, "mrp": 3299, "rating": 4.3, "reviews": 149, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS005", "n": 5, "img": "images/saree-005.jpg", "name": "Divine Pista Green Peacock Soft-Silk Saree", "colour": "Pista Green", "hex": "#697049", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 3999, "mrp": 8599, "rating": 4.6, "reviews": 51, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS006", "n": 6, "img": "images/saree-006.jpg", "name": "Velvet Mustard Gold Peacock Soft-Silk Saree", "colour": "Mustard Gold", "hex": "#5a5439", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6499, "mrp": 12199, "rating": 4.4, "reviews": 370, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS007", "n": 7, "img": "images/saree-007.jpg", "name": "Radiant Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#35515c", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6499, "mrp": 10399, "rating": 4.6, "reviews": 267, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS008", "n": 8, "img": "images/saree-008.jpg", "name": "Majestic Mustard Gold Peacock Soft-Silk Saree", "colour": "Mustard Gold", "hex": "#99833d", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6999, "mrp": 9999, "rating": 4.5, "reviews": 41, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS009", "n": 9, "img": "images/saree-009.jpg", "name": "Eternal Temple Gold Peacock Soft-Silk Saree", "colour": "Temple Gold", "hex": "#665b43", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 3499, "mrp": 6999, "rating": 4.7, "reviews": 212, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS010", "n": 10, "img": "images/saree-010.jpg", "name": "Royal Emerald Green Peacock Soft-Silk Saree", "colour": "Emerald Green", "hex": "#5f7d5a", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 4499, "mrp": 6699, "rating": 4.4, "reviews": 210, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS011", "n": 11, "img": "images/saree-011.jpg", "name": "Luminous Crimson Red Peacock Soft-Silk Saree", "colour": "Crimson Red", "hex": "#8f2832", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2999, "mrp": 5199, "rating": 4.4, "reviews": 87, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS012", "n": 12, "img": "images/saree-012.jpg", "name": "Glorious Ivory Grey Peacock Soft-Silk Saree", "colour": "Ivory Grey", "hex": "#615260", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 4999, "mrp": 6599, "rating": 4.8, "reviews": 347, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS013", "n": 13, "img": "images/saree-013.jpg", "name": "Imperial Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#416775", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 4499, "mrp": 9599, "rating": 4.8, "reviews": 411, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS014", "n": 14, "img": "images/saree-014.jpg", "name": "Regal Rose Pink Peacock Soft-Silk Saree", "colour": "Rose Pink", "hex": "#7a6064", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 5999, "mrp": 11199, "rating": 4.6, "reviews": 231, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS015", "n": 15, "img": "images/saree-015.jpg", "name": "Divine Rani Pink Peacock Soft-Silk Saree", "colour": "Rani Pink", "hex": "#a53f68", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2999, "mrp": 4799, "rating": 4.6, "reviews": 359, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS016", "n": 16, "img": "images/saree-016.jpg", "name": "Velvet Rani Pink Peacock Soft-Silk Saree", "colour": "Rani Pink", "hex": "#b6336d", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6999, "mrp": 9999, "rating": 4.8, "reviews": 223, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS017", "n": 17, "img": "images/saree-017.jpg", "name": "Radiant Ivory Grey Peacock Soft-Silk Saree", "colour": "Ivory Grey", "hex": "#787a73", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6999, "mrp": 13999, "rating": 4.4, "reviews": 73, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS018", "n": 18, "img": "images/saree-018.jpg", "name": "Majestic Ivory Grey Peacock Soft-Silk Saree", "colour": "Ivory Grey", "hex": "#7d756f", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2499, "mrp": 3699, "rating": 4.7, "reviews": 186, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS019", "n": 19, "img": "images/saree-019.jpg", "name": "Eternal Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#197288", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2999, "mrp": 5199, "rating": 4.8, "reviews": 89, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS020", "n": 20, "img": "images/saree-020.jpg", "name": "Royal Rani Pink Peacock Soft-Silk Saree", "colour": "Rani Pink", "hex": "#ad4a8b", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 5499, "mrp": 7299, "rating": 4.5, "reviews": 363, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS021", "n": 21, "img": "images/saree-021.jpg", "name": "Luminous Rani Pink Peacock Soft-Silk Saree", "colour": "Rani Pink", "hex": "#b33788", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 4999, "mrp": 10699, "rating": 4.4, "reviews": 219, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS022", "n": 22, "img": "images/saree-022.jpg", "name": "Glorious Teal Green Peacock Soft-Silk Saree", "colour": "Teal Green", "hex": "#246d7b", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 3999, "mrp": 7499, "rating": 4.7, "reviews": 397, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS023", "n": 23, "img": "images/saree-023.jpg", "name": "Imperial Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#345a66", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2999, "mrp": 4799, "rating": 4.7, "reviews": 125, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS024", "n": 24, "img": "images/saree-024.jpg", "name": "Regal Teal Green Peacock Soft-Silk Saree", "colour": "Teal Green", "hex": "#316c72", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6499, "mrp": 9299, "rating": 4.7, "reviews": 121, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS025", "n": 25, "img": "images/saree-025.jpg", "name": "Divine Ivory Grey Peacock Soft-Silk Saree", "colour": "Ivory Grey", "hex": "#555249", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 5999, "mrp": 11999, "rating": 4.5, "reviews": 365, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS026", "n": 26, "img": "images/saree-026.jpg", "name": "Velvet Ivory Grey Peacock Soft-Silk Saree", "colour": "Ivory Grey", "hex": "#4e4948", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6499, "mrp": 9699, "rating": 4.4, "reviews": 204, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS027", "n": 27, "img": "images/saree-027.jpg", "name": "Radiant Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#277586", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2499, "mrp": 4399, "rating": 4.4, "reviews": 54, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS028", "n": 28, "img": "images/saree-028.jpg", "name": "Majestic Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#2a7a91", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 4999, "mrp": 6599, "rating": 4.5, "reviews": 71, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS029", "n": 29, "img": "images/saree-029.jpg", "name": "Eternal Mustard Gold Peacock Soft-Silk Saree", "colour": "Mustard Gold", "hex": "#585342", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 3999, "mrp": 8599, "rating": 4.8, "reviews": 328, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS030", "n": 30, "img": "images/saree-030.jpg", "name": "Royal Crimson Red Peacock Soft-Silk Saree", "colour": "Crimson Red", "hex": "#67423a", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 4999, "mrp": 9299, "rating": 4.4, "reviews": 293, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS031", "n": 31, "img": "images/saree-031.jpg", "name": "Luminous Rich Purple Peacock Soft-Silk Saree", "colour": "Rich Purple", "hex": "#5f476c", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 5499, "mrp": 8799, "rating": 4.8, "reviews": 367, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS032", "n": 32, "img": "images/saree-032.jpg", "name": "Glorious Rich Purple Peacock Soft-Silk Saree", "colour": "Rich Purple", "hex": "#4f3866", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 5999, "mrp": 8599, "rating": 4.4, "reviews": 109, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS033", "n": 33, "img": "images/saree-033.jpg", "name": "Imperial Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#1e5176", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 3999, "mrp": 7999, "rating": 4.7, "reviews": 313, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS034", "n": 34, "img": "images/saree-034.jpg", "name": "Regal Peacock Teal Peacock Soft-Silk Saree", "colour": "Peacock Teal", "hex": "#0c5981", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 4499, "mrp": 6699, "rating": 4.7, "reviews": 257, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS035", "n": 35, "img": "images/saree-035.jpg", "name": "Divine Rani Pink Peacock Soft-Silk Saree", "colour": "Rani Pink", "hex": "#a6677d", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 6999, "mrp": 12199, "rating": 4.5, "reviews": 150, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS036", "n": 36, "img": "images/saree-036.jpg", "name": "Velvet Crimson Red Peacock Soft-Silk Saree", "colour": "Crimson Red", "hex": "#a7667a", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 3499, "mrp": 4699, "rating": 4.6, "reviews": 84, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS037", "n": 37, "img": "images/saree-037.jpg", "name": "Radiant Rani Pink Peacock Soft-Silk Saree", "colour": "Rani Pink", "hex": "#ab3564", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 2499, "mrp": 5299, "rating": 4.8, "reviews": 116, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS038", "n": 38, "img": "images/saree-038.jpg", "name": "Majestic Crimson Red Peacock Soft-Silk Saree", "colour": "Crimson Red", "hex": "#a23a5b", "collection": "Mayura Peacock", "fabric": "Soft Silk Tissue", "motif": "Peacock", "price": 3499, "mrp": 6499, "rating": 4.8, "reviews": 254, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS039", "n": 39, "img": "images/saree-039.jpg", "name": "Eternal Ivory Grey Kanchipuram Zari Saree", "colour": "Ivory Grey", "hex": "#555854", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 7299, "mrp": 11699, "rating": 4.3, "reviews": 233, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS040", "n": 40, "img": "images/saree-040.jpg", "name": "Royal Rani Pink Kanchipuram Zari Saree", "colour": "Rani Pink", "hex": "#aa1449", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 7299, "mrp": 10399, "rating": 4.9, "reviews": 308, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS041", "n": 41, "img": "images/saree-041.jpg", "name": "Luminous Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#a63e05", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 4799, "mrp": 9599, "rating": 4.9, "reviews": 43, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS042", "n": 42, "img": "images/saree-042.jpg", "name": "Glorious Rani Pink Kanchipuram Zari Saree", "colour": "Rani Pink", "hex": "#9b1141", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 3299, "mrp": 4899, "rating": 4.7, "reviews": 312, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS043", "n": 43, "img": "images/saree-043.jpg", "name": "Imperial Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#4d261b", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 4799, "mrp": 8399, "rating": 4.8, "reviews": 212, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS044", "n": 44, "img": "images/saree-044.jpg", "name": "Regal Ivory Grey Kanchipuram Zari Saree", "colour": "Ivory Grey", "hex": "#473e4a", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 3299, "mrp": 4399, "rating": 4.5, "reviews": 118, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS045", "n": 45, "img": "images/saree-045.jpg", "name": "Divine Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#563e38", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 6299, "mrp": 13499, "rating": 4.3, "reviews": 407, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS046", "n": 46, "img": "images/saree-046.jpg", "name": "Velvet Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#9d2f3f", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 4799, "mrp": 8999, "rating": 4.9, "reviews": 129, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS047", "n": 47, "img": "images/saree-047.jpg", "name": "Radiant Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#9b0a2a", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 6799, "mrp": 10899, "rating": 4.8, "reviews": 358, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS048", "n": 48, "img": "images/saree-048.jpg", "name": "Majestic Ivory Grey Kanchipuram Zari Saree", "colour": "Ivory Grey", "hex": "#392e32", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 4799, "mrp": 6899, "rating": 4.8, "reviews": 297, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS049", "n": 49, "img": "images/saree-049.jpg", "name": "Eternal Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#bf540b", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 7299, "mrp": 14599, "rating": 4.4, "reviews": 229, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS050", "n": 50, "img": "images/saree-050.jpg", "name": "Royal Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#553a35", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 3799, "mrp": 5699, "rating": 4.6, "reviews": 309, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS051", "n": 51, "img": "images/saree-051.jpg", "name": "Luminous Rani Pink Kanchipuram Zari Saree", "colour": "Rani Pink", "hex": "#740e39", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 2799, "mrp": 4899, "rating": 4.7, "reviews": 288, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS052", "n": 52, "img": "images/saree-052.jpg", "name": "Glorious Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#9b3235", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 2799, "mrp": 3699, "rating": 4.4, "reviews": 223, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS053", "n": 53, "img": "images/saree-053.jpg", "name": "Imperial Magenta Pink Kanchipuram Zari Saree", "colour": "Magenta Pink", "hex": "#5c4156", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 4799, "mrp": 10299, "rating": 4.4, "reviews": 161, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS054", "n": 54, "img": "images/saree-054.jpg", "name": "Regal Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#5f321a", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 7299, "mrp": 13599, "rating": 4.9, "reviews": 81, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS055", "n": 55, "img": "images/saree-055.jpg", "name": "Divine Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#5f2a25", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 6299, "mrp": 10099, "rating": 4.8, "reviews": 310, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS056", "n": 56, "img": "images/saree-056.jpg", "name": "Velvet Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#7d4237", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 3799, "mrp": 5399, "rating": 4.4, "reviews": 281, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS057", "n": 57, "img": "images/saree-057.jpg", "name": "Radiant Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#5f474c", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 6799, "mrp": 13599, "rating": 4.4, "reviews": 308, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS058", "n": 58, "img": "images/saree-058.jpg", "name": "Majestic Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#b1252f", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 7299, "mrp": 10899, "rating": 4.6, "reviews": 146, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS059", "n": 59, "img": "images/saree-059.jpg", "name": "Eternal Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#5a381e", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 6799, "mrp": 11899, "rating": 4.8, "reviews": 391, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS060", "n": 60, "img": "images/saree-060.jpg", "name": "Royal Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#8c3c26", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 4299, "mrp": 5699, "rating": 4.7, "reviews": 242, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS061", "n": 61, "img": "images/saree-061.jpg", "name": "Luminous Pista Green Kanchipuram Zari Saree", "colour": "Pista Green", "hex": "#4d513f", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 5299, "mrp": 11299, "rating": 4.6, "reviews": 302, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS062", "n": 62, "img": "images/saree-062.jpg", "name": "Glorious Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#a0341d", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 6299, "mrp": 11799, "rating": 4.4, "reviews": 153, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS063", "n": 63, "img": "images/saree-063.jpg", "name": "Imperial Emerald Green Kanchipuram Zari Saree", "colour": "Emerald Green", "hex": "#3a4b37", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 3299, "mrp": 5299, "rating": 4.5, "reviews": 339, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS064", "n": 64, "img": "images/saree-064.jpg", "name": "Regal Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#712d12", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 6799, "mrp": 9699, "rating": 4.4, "reviews": 150, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS065", "n": 65, "img": "images/saree-065.jpg", "name": "Divine Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#98360e", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 2799, "mrp": 5599, "rating": 4.3, "reviews": 361, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS066", "n": 66, "img": "images/saree-066.jpg", "name": "Velvet Pista Green Kanchipuram Zari Saree", "colour": "Pista Green", "hex": "#394620", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 2799, "mrp": 4199, "rating": 4.4, "reviews": 54, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS067", "n": 67, "img": "images/saree-067.jpg", "name": "Radiant Crimson Red Kanchipuram Zari Saree", "colour": "Crimson Red", "hex": "#952f26", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 5299, "mrp": 9299, "rating": 4.3, "reviews": 159, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS068", "n": 68, "img": "images/saree-068.jpg", "name": "Majestic Temple Gold Kanchipuram Zari Saree", "colour": "Temple Gold", "hex": "#a85b08", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 4799, "mrp": 6399, "rating": 4.7, "reviews": 147, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS069", "n": 69, "img": "images/saree-069.jpg", "name": "Eternal Ivory Grey Kanchipuram Zari Saree", "colour": "Ivory Grey", "hex": "#3e3945", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 6799, "mrp": 14499, "rating": 4.4, "reviews": 330, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS070", "n": 70, "img": "images/saree-070.jpg", "name": "Royal Maroon Red Kanchipuram Zari Saree", "colour": "Maroon Red", "hex": "#a95007", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 7299, "mrp": 13599, "rating": 4.6, "reviews": 280, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS071", "n": 71, "img": "images/saree-071.jpg", "name": "Luminous Temple Gold Kanchipuram Zari Saree", "colour": "Temple Gold", "hex": "#88590d", "collection": "Kanchipuram Heritage", "fabric": "Kanchipuram Silk Blend", "motif": "Copper Zari Border", "price": 5799, "mrp": 9299, "rating": 4.4, "reviews": 87, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS072", "n": 72, "img": "images/saree-072.jpg", "name": "Glorious Crimson Red Temple Bridal Silk Saree", "colour": "Crimson Red", "hex": "#952742", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 5999, "mrp": 8599, "rating": 4.5, "reviews": 248, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS073", "n": 73, "img": "images/saree-073.jpg", "name": "Imperial Magenta Pink Temple Bridal Silk Saree", "colour": "Magenta Pink", "hex": "#41303e", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 6499, "mrp": 12999, "rating": 4.8, "reviews": 65, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS074", "n": 74, "img": "images/saree-074.jpg", "name": "Regal Crimson Red Temple Bridal Silk Saree", "colour": "Crimson Red", "hex": "#9c2b1a", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 3499, "mrp": 5199, "rating": 4.3, "reviews": 410, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS075", "n": 75, "img": "images/saree-075.jpg", "name": "Divine Crimson Red Temple Bridal Silk Saree", "colour": "Crimson Red", "hex": "#ae0c41", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 5499, "mrp": 9599, "rating": 4.8, "reviews": 93, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS076", "n": 76, "img": "images/saree-076.jpg", "name": "Velvet Crimson Red Temple Bridal Silk Saree", "colour": "Crimson Red", "hex": "#b32908", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 4499, "mrp": 5999, "rating": 4.4, "reviews": 312, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS077", "n": 77, "img": "images/saree-077.jpg", "name": "Radiant Teal Green Temple Bridal Silk Saree", "colour": "Teal Green", "hex": "#1e726c", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 6499, "mrp": 13899, "rating": 4.4, "reviews": 131, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS078", "n": 78, "img": "images/saree-078.jpg", "name": "Majestic Crimson Red Temple Bridal Silk Saree", "colour": "Crimson Red", "hex": "#b31616", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 4999, "mrp": 9299, "rating": 4.6, "reviews": 76, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS079", "n": 79, "img": "images/saree-079.jpg", "name": "Eternal Rani Pink Temple Bridal Silk Saree", "colour": "Rani Pink", "hex": "#990538", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 6499, "mrp": 10399, "rating": 4.8, "reviews": 319, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS080", "n": 80, "img": "images/saree-080.jpg", "name": "Royal Maroon Red Temple Bridal Silk Saree", "colour": "Maroon Red", "hex": "#9f3214", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 3499, "mrp": 4999, "rating": 4.3, "reviews": 314, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS081", "n": 81, "img": "images/saree-081.jpg", "name": "Luminous Teal Green Temple Bridal Silk Saree", "colour": "Teal Green", "hex": "#0e7772", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 2999, "mrp": 5999, "rating": 4.9, "reviews": 159, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS082", "n": 82, "img": "images/saree-082.jpg", "name": "Glorious Crimson Red Temple Bridal Silk Saree", "colour": "Crimson Red", "hex": "#873b4c", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 3999, "mrp": 5999, "rating": 4.5, "reviews": 284, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS083", "n": 83, "img": "images/saree-083.jpg", "name": "Imperial Rich Purple Temple Bridal Silk Saree", "colour": "Rich Purple", "hex": "#661c88", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 4499, "mrp": 7899, "rating": 4.8, "reviews": 68, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS084", "n": 84, "img": "images/saree-084.jpg", "name": "Regal Rani Pink Temple Bridal Silk Saree", "colour": "Rani Pink", "hex": "#9e013b", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 3999, "mrp": 5299, "rating": 4.5, "reviews": 237, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS085", "n": 85, "img": "images/saree-085.jpg", "name": "Divine Crimson Red Temple Bridal Silk Saree", "colour": "Crimson Red", "hex": "#7e251b", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 4999, "mrp": 10699, "rating": 4.9, "reviews": 270, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS086", "n": 86, "img": "images/saree-086.jpg", "name": "Velvet Ivory Grey Temple Bridal Silk Saree", "colour": "Ivory Grey", "hex": "#382f36", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 4999, "mrp": 9299, "rating": 4.6, "reviews": 412, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS087", "n": 87, "img": "images/saree-087.jpg", "name": "Radiant Temple Gold Temple Bridal Silk Saree", "colour": "Temple Gold", "hex": "#8c5a17", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 6999, "mrp": 11199, "rating": 4.7, "reviews": 287, "blouse": "Blouse piece included \u00b7 5.5 m saree"}, {"id": "KS088", "n": 88, "img": "images/saree-088.jpg", "name": "Majestic Teal Green Temple Bridal Silk Saree", "colour": "Teal Green", "hex": "#15674f", "collection": "Temple Bridal", "fabric": "Bridal Silk Blend", "motif": "Temple Motif & Pallu", "price": 3999, "mrp": 5699, "rating": 4.4, "reviews": 149, "blouse": "Blouse piece included \u00b7 5.5 m saree"}];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- state ---------- */
+let cart=JSON.parse(localStorage.getItem('kavya_cart')||'[]');       // [{id,qty}]
+let wish=new Set(JSON.parse(localStorage.getItem('kavya_wish')||'[]'));
+let filter='All', query='', sort='feat', shown=24;
+let payMethod='Cash on Delivery';
+const saveCart=()=>localStorage.setItem('kavya_cart',JSON.stringify(cart));
+const saveWish=()=>localStorage.setItem('kavya_wish',JSON.stringify([...wish]));
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600);}
+
+/* ---------- 3D tilt + silk sheen ---------- */
+function attachTilt(el,max=9){
+  if(reduced||!el) return;
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    el.style.transform=`perspective(1100px) rotateX(${(0.5-y)*max*2}deg) rotateY(${(x-0.5)*max*2}deg)`;
+    el.style.setProperty('--mx',(x*100)+'%'); el.style.setProperty('--my',(y*100)+'%');
+  });
+  el.addEventListener('pointerleave',()=>{el.style.transform='';});
+}
+$$('.tilt').forEach(el=>attachTilt(el,7));
+
+/* ---------- gold dust canvas ---------- */
+(function(){
+  if(reduced) return;
+  const c=$('#dust'),ctx=c.getContext('2d');let W,H,ps=[];
+  function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;}
+  size();addEventListener('resize',size);
+  for(let i=0;i<70;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.00045+.00012,ph:Math.random()*6.28});
+  (function loop(t){
+    ctx.clearRect(0,0,W,H);
+    ps.forEach(p=>{p.y-=p.s; if(p.y<-.02){p.y=1.02;p.x=Math.random();}
+      const tw=.35+.65*Math.abs(Math.sin(t/1400+p.ph));
+      ctx.beginPath();ctx.arc(p.x*W+Math.sin(t/2200+p.ph)*14,p.y*H,p.r,0,6.29);
+      ctx.fillStyle=`rgba(201,162,75,${.45*tw})`;ctx.fill();});
+    requestAnimationFrame(loop);
+  })(0);
+})();
+
+/* ---------- hero 3D carousel ---------- */
+const heroIds=['KS001','KS040','KS080','KS005','KS072','KS004','KS083'];
+let heroIdx=0, heroTimer;
+const slidesEl=$('#slides'), dotsEl=$('#stageDots');
+heroIds.forEach((id,i)=>{
+  const p=byId(id),d=document.createElement('div');d.className='slide3d';d.dataset.id=id;
+  d.innerHTML=`<img src="${p.img}" alt="${p.name}"><div class="sheen"></div><div class="cap"><small>${p.collection}</small><div>${p.name}</div></div>`;
+  d.addEventListener('click',()=>{ if(i===((heroIdx%heroIds.length)+heroIds.length)%heroIds.length) openQuick(p.id); else goHero(i); });
+  slidesEl.appendChild(d);
+  const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(i+1));b.addEventListener('click',()=>goHero(i));dotsEl.appendChild(b);
+});
+function renderHero(){
+  const n=heroIds.length, cur=((heroIdx%n)+n)%n;
+  [...slidesEl.children].forEach((el,i)=>{
+    let off=i-cur; if(off>n/2)off-=n; if(off<-n/2)off+=n;
+    const a=Math.abs(off);
+    el.style.transform=`translateX(${off*185}px) translateZ(${-a*150}px) rotateY(${-off*32}deg) scale(${1-a*.13})`;
+    el.style.opacity=a>2.4?0:1-a*.32; el.style.zIndex=20-a; el.style.pointerEvents=a>2?'none':'auto';
+  });
+  [...dotsEl.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+}
+function goHero(i){heroIdx=i;renderHero();restartHero();}
+function restartHero(){clearInterval(heroTimer); if(!reduced) heroTimer=setInterval(()=>{heroIdx++;renderHero();},4600);}
+renderHero(); restartHero();
+$('#stagePrev').addEventListener('click',()=>goHero(heroIdx-1));
+$('#stageNext').addEventListener('click',()=>goHero(heroIdx+1));
+const stage=$('#stage');let dragX=null;
+stage.addEventListener('pointerdown',e=>dragX=e.clientX);
+stage.addEventListener('pointerup',e=>{ if(dragX===null)return; const dx=e.clientX-dragX; if(Math.abs(dx)>46) goHero(heroIdx+(dx<0?1:-1)); dragX=null;});
+stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  slidesEl.style.setProperty('--mx',(x*100)+'%');slidesEl.style.setProperty('--my',(y*100)+'%');
+  if(!reduced) slidesEl.style.transform=`rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*5}deg)`;
+});
+stage.addEventListener('pointerleave',()=>slidesEl.style.transform='');
+stage.addEventListener('mouseenter',()=>clearInterval(heroTimer));
+stage.addEventListener('mouseleave',restartHero);
+
+/* marquee */
+(function(){
+  const words=['Kanchipuram Zari','Mayura Peacock','Temple Bridal','Copper Border','Elampillai Handloom','Cash on Delivery','Free Shipping ₹2,999+'];
+  const html=words.map(w=>`<span>${w}</span><i>✦</i>`).join('');
+  $('#mqTrack').innerHTML=html+html;
+})();
+
+/* ---------- shop ---------- */
+function starsHTML(p){const full=Math.round(p.rating);return '★'.repeat(full)+'☆'.repeat(5-full)+`<span>${p.rating} (${p.reviews})</span>`;}
+function filtered(){
+  let list=PRODUCTS.filter(p=>{
+    if(filter==='Wishlist'&&!wish.has(p.id))return false;
+    if(filter!=='All'&&filter!=='Wishlist'&&p.collection!==filter)return false;
+    if(query){const q=query.toLowerCase();const hay=(p.name+' '+p.colour+' '+p.collection+' '+p.fabric+' '+p.motif+' '+p.id).toLowerCase();if(!hay.includes(q))return false;}
+    return true;
+  });
+  if(sort==='low')list.sort((a,b)=>a.price-b.price);
+  if(sort==='high')list.sort((a,b)=>b.price-a.price);
+  if(sort==='rate')list.sort((a,b)=>b.rating-a.rating);
+  if(sort==='off')list.sort((a,b)=>(1-b.price/b.mrp)-(1-a.price/a.mrp));
+  return list;
+}
+function renderGrid(){
+  const list=filtered(), slice=list.slice(0,shown);
+  $('#resultsLine').innerHTML=list.length?`Showing <b>${slice.length}</b> of <b>${list.length}</b> saree${list.length>1?'s':''} ${query?`for “<b>${query}</b>”`:''}`:'';
+  $('#emptyState').style.display=list.length?'none':'block';
+  $('#loadMoreBtn').style.display=slice.length<list.length?'inline-flex':'none';
+  $('#grid').innerHTML=slice.map((p,i)=>{
+    const off=Math.round((1-p.price/p.mrp)*100), wished=wish.has(p.id);
+    const badge = i%9===0?`<div class="best-badge">Bestseller</div>`:`<div class="off-badge">−${off}%</div>`;
+    return `<article class="card tilt-card" data-id="${p.id}">
+      <div class="card-img" data-open="${p.id}">
+        <img src="${p.img}" alt="${p.name}" loading="${i<6?'eager':'lazy'}">
+        <div class="sheen"></div>${badge}
+        <div class="card-actions">
+          <button class="mini-btn" data-open="${p.id}">Quick view</button>
+          <button class="mini-btn" data-focus="${p.id}">◎ Focus</button>
+        </div>
+      </div>
+      <button class="wish-btn ${wished?'on':''}" data-wish="${p.id}" aria-label="Wishlist">${wished?'♥':'♡'}</button>
+      <div class="card-body">
+        <div class="card-coll">${p.collection}</div>
+        <h3 class="card-name" data-open="${p.id}">${p.name}</h3>
+        <div class="stars">${starsHTML(p)}</div>
+        <div class="price-row"><span class="price">${inr(p.price)}</span><span class="mrp">${inr(p.mrp)}</span><span class="off">${off}% off</span></div>
+        <div class="delivery"><b>FREE delivery</b> ${p.price>=2999?'':'above ₹2,999'} · COD available</div>
+        <div class="card-btns">
+          <button class="add-btn" data-add="${p.id}">Add to Basket</button>
+          <button class="buy-btn" data-buy="${p.id}">Buy Now</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  $$('.tilt-card').forEach(el=>attachTilt(el,6));
+}
+$('#pills').addEventListener('click',e=>{
+  const b=e.target.closest('.pill'); if(!b)return;
+  $$('.pill').forEach(x=>x.classList.toggle('on',x===b));
+  filter=b.dataset.f; shown=24; renderGrid();
+});
+function gotoFilter(f){
+  filter=f; shown=200;
+  $$('.pill').forEach(x=>x.classList.toggle('on',x.dataset.f===f));
+  renderGrid(); document.querySelector('#shop').scrollIntoView({behavior:'smooth'});
+}
+$('#sortSel').addEventListener('change',e=>{sort=e.target.value;renderGrid();});
+$('#loadMoreBtn').addEventListener('click',()=>{shown+=24;renderGrid();});
+$('#clearSearch').addEventListener('click',()=>{query='';$('#searchInput').value='';renderGrid();});
+let searchDeb;
+$('#searchInput').addEventListener('input',e=>{clearTimeout(searchDeb);searchDeb=setTimeout(()=>{query=e.target.value.trim();shown=200;renderGrid();},220);});
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();document.querySelector('#shop').scrollIntoView({behavior:'smooth'});});
+$$('[data-goto]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();gotoFilter(a.dataset.goto);}));
+$$('.coll-card').forEach(c=>c.addEventListener('click',()=>gotoFilter(c.dataset.coll)));
+
+/* global delegated clicks */
+document.addEventListener('click',e=>{
+  const open=e.target.closest('[data-open]'); if(open&&!e.target.closest('.card-actions')||open&&e.target.closest('.mini-btn')){openQuick(open.dataset.open);return;}
+  if(open){openQuick(open.dataset.open);return;}
+  const foc=e.target.closest('[data-focus]'); if(foc){openFocus(foc.dataset.focus);return;}
+  const w=e.target.closest('[data-wish]'); if(w){toggleWish(w.dataset.wish);return;}
+  const add=e.target.closest('[data-add]'); if(add){addToCart(add.dataset.add,1);return;}
+  const buy=e.target.closest('[data-buy]'); if(buy){addToCart(buy.dataset.buy,1,true);openCart();return;}
+});
+function toggleWish(id){
+  if(wish.has(id)){wish.delete(id);toast('Removed from your wishlist');}
+  else{wish.add(id);toast('Saved to your wishlist ♡');}
+  saveWish();syncBadges();renderGrid();refreshQvWish();
+}
+
+/* ---------- quick view ---------- */
+let qvId=null,qvQty=1,qvProduct=null;
+function deliveryDate(days){const d=new Date();d.setDate(d.getDate()+days);return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});}
+function openQuick(id){
+  const p=byId(id); qvId=id; qvQty=1; qvProduct=p;
+  $('#qvImg').src=p.img; $('#qvImg').alt=p.name;
+  $('#qvStage').classList.remove('zoom');
+  const off=Math.round((1-p.price/p.mrp)*100);
+  $('#qvInfo').innerHTML=`
+    <div class="card-coll">${p.collection} · ${p.id}</div>
+    <h3>${p.name}</h3>
+    <div class="stars">${starsHTML(p)}<span style="margin-left:8px">· 2,100+ bought</span></div>
+    <div class="price-row" style="margin-top:10px"><span class="price" style="font-size:32px">${inr(p.price)}</span><span class="mrp">${inr(p.mrp)}</span><span class="off" style="font-size:17px">${off}% off</span></div>
+    <div style="font-size:13.5px;color:var(--muted)">Inclusive of all taxes · ${p.price>=2999?'<b style="color:var(--green)">FREE delivery</b>':'Delivery ₹199 · FREE above ₹2,999'}</div>
+    <div class="spec">
+      <div><small>Colour</small><b><span class="chip" style="background:${p.hex}"></span>${p.colour}</b></div>
+      <div><small>Fabric</small><b>${p.fabric}</b></div>
+      <div><small>Motif / Border</small><b>${p.motif}</b></div>
+      <div><small>Set includes</small><b>${p.blouse}</b></div>
+    </div>
+    <div class="pin-row"><input id="pinInput" maxlength="6" inputmode="numeric" placeholder="Enter pincode for delivery date"><button class="add-btn" style="flex:none;padding:0 22px" id="pinBtn">Check</button></div>
+    <div class="pin-msg" id="pinMsg">Get it by <b>${deliveryDate(4)}</b> with COD available</div>
+    <div style="display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap">
+      <div class="qty"><button id="qMinus" aria-label="Decrease">−</button><b id="qVal">1</b><button id="qPlus" aria-label="Increase">+</button></div>
+      <button class="add-btn" id="qvWish" style="flex:none;padding:11px 20px">${wish.has(p.id)?'♥ Wishlisted':'♡ Add to wishlist'}</button>
+    </div>
+    <div class="qv-btns">
+      <button class="btn btn-ghost" id="qvAdd">Add to Basket</button>
+      <button class="btn btn-gold" id="qvBuy">Buy Now →</button>
+      <button class="btn btn-ghost" data-focus="${p.id}">◎ Focus view</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:18px;line-height:1.6">This is the exact saree in the photograph, shipped from Elampillai. Colour may shift very slightly with your screen — the silk will not disappoint in person.</p>`;
+  $('#qMinus').onclick=()=>{qvQty=Math.max(1,qvQty-1);$('#qVal').textContent=qvQty;};
+  $('#qPlus').onclick=()=>{qvQty=Math.min(9,qvQty+1);$('#qVal').textContent=qvQty;};
+  $('#qvAdd').onclick=()=>{addToCart(p.id,qvQty);};
+  $('#qvBuy').onclick=()=>{addToCart(p.id,qvQty,true);closeModal('#qvModal','#qvBg');openCart();};
+  $('#qvWish').onclick=()=>toggleWish(p.id);
+  $('#pinBtn').onclick=checkPin;
+  $('#pinInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkPin();}});
+  showModal('#qvModal','#qvBg');
+  document.body.style.overflow='hidden';
+}
+function refreshQvWish(){const b=$('#qvWish');if(b&&qvProduct)b.textContent=wish.has(qvProduct.id)?'♥ Wishlisted':'♡ Add to wishlist';}
+function checkPin(){
+  const v=$('#pinInput').value.trim(),m=$('#pinMsg');
+  if(/^\d{6}$/.test(v)){m.innerHTML=`Delivery to <b>${v}</b> by <b>${deliveryDate(4)}</b> · COD available ✓`;toast('Delivery available to '+v);}
+  else{m.innerHTML='<span style="color:#b81f4b">Please enter a valid 6-digit pincode</span>';}
+}
+$('#qvStage').addEventListener('click',()=>$('#qvStage').classList.toggle('zoom'));
+attachTilt($('#qvStage'),11);
+
+/* ---------- modal helpers ---------- */
+function showModal(m,b){$(m).classList.add('on');$(b).classList.add('on');}
+function closeModal(m,b){$(m).classList.remove('on');$(b).classList.remove('on');if(!$('#focusMode').classList.contains('on'))document.body.style.overflow='';}
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>{
+  closeModal('#qvModal','#qvBg');closeModal('#coModal','#coBg');
+}));
+$('#qvBg').addEventListener('click',()=>closeModal('#qvModal','#qvBg'));
+$('#coBg').addEventListener('click',()=>closeModal('#coModal','#coBg'));
+
+/* ---------- cart ---------- */
+function cartCount(){return cart.reduce((s,i)=>s+i.qty,0);}
+function cartSubtotal(){return cart.reduce((s,i)=>s+byId(i.id).price*i.qty,0);}
+function addToCart(id,qty=1,silent=false){
+  const found=cart.find(i=>i.id===id);
+  if(found)found.qty=Math.min(9,found.qty+qty); else cart.push({id,qty});
+  saveCart();syncBadges();renderCart();
+  if(!silent)toast(`${byId(id).name.split(' ').slice(0,3).join(' ')}… added to your basket 🛍`);
+}
+function syncBadges(){
+  const cb=$('#cartBadge'),wb=$('#wishBadge');
+  cb.textContent=cartCount();cb.style.display=cartCount()?'grid':'none';
+  wb.textContent=wish.size;wb.style.display=wish.size?'grid':'none';
+}
+function renderCart(){
+  const box=$('#cartItems'),foot=$('#cartFoot');
+  if(!cart.length){
+    box.innerHTML=`<div class="empty-state" style="padding-top:60px"><h3>Your basket is empty</h3><p>Beautiful silk is waiting for a slower look.</p><br><button class="btn btn-gold" id="emptyShop">Browse sarees</button></div>`;
+    foot.innerHTML='';
+    const b=$('#emptyShop'); if(b)b.onclick=()=>{closeCart();document.querySelector('#shop').scrollIntoView({behavior:'smooth'});};
+    return;
+  }
+  box.innerHTML=cart.map(i=>{
+    const p=byId(i.id);
+    return `<div class="cart-item"><img src="${p.img}" alt=""><div style="flex:1;min-width:0">
+      <h5>${p.name}</h5><div class="cp2">${p.id} · ${inr(p.price)}</div>
+      <div class="row"><div class="qty" style="transform:scale(.82);transform-origin:left">
+        <button data-cr="${p.id}">−</button><b>${i.qty}</b><button data-ci="${p.id}">+</button></div>
+        <span style="font-weight:700;color:var(--maroon)">${inr(p.price*i.qty)}</span></div>
+      <button class="rm" data-rm="${p.id}">Remove</button></div></div>`;
+  }).join('');
+  const sub=cartSubtotal(), ship=sub>=2999?0:199;
+  foot.innerHTML=`
+    <div style="font-size:13.5px;color:var(--muted)">${sub>=2999?'🎉 You unlocked <b style="color:var(--green)">FREE shipping</b>':`Add <b style="color:var(--maroon)">${inr(2999-sub)}</b> more for FREE shipping`}</div>
+    <div class="ship-progress"><i style="width:${Math.min(100,sub/2999*100)}%"></i></div>
+    <div class="total-row"><span>Subtotal</span><span>${inr(sub)}</span></div>
+    <div class="total-row"><span>Shipping</span><span>${ship?inr(ship):'FREE'}</span></div>
+    <div class="total-row grand"><span>Total</span><span>${inr(sub+ship)}</span></div>
+    <button class="btn btn-gold" id="checkoutBtn" style="width:100%;justify-content:center;margin-top:14px">Proceed to Checkout →</button>`;
+  $('#checkoutBtn').onclick=openCheckout;
+  box.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{const it=cart.find(x=>x.id===b.dataset.ci);it.qty=Math.min(9,it.qty+1);saveCart();syncBadges();renderCart();});
+  box.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{const it=cart.find(x=>x.id===b.dataset.cr);it.qty--;if(it.qty<1)cart=cart.filter(x=>x.id!==it.id);saveCart();syncBadges();renderCart();});
+  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.rm);saveCart();syncBadges();renderCart();toast('Removed from basket');});
+}
+function openCart(){$('#cartDrawer').classList.add('on');$('#cartBg').classList.add('on');document.body.style.overflow='hidden';}
+function closeCart(){$('#cartDrawer').classList.remove('on');$('#cartBg').classList.remove('on');document.body.style.overflow='';}
+$('#cartBtn').addEventListener('click',openCart);
+$('#cartClose').addEventListener('click',closeCart);
+$('#cartBg').addEventListener('click',closeCart);
+$('#wishHeaderBtn').addEventListener('click',()=>gotoFilter('Wishlist'));
+
+/* ---------- checkout ---------- */
+$('#payOpts').addEventListener('click',e=>{
+  const o=e.target.closest('.pay-opt');if(!o)return;
+  $$('.pay-opt').forEach(x=>x.classList.toggle('on',x===o));payMethod=o.dataset.pay;
+});
+function openCheckout(){
+  closeCart();
+  const sub=cartSubtotal(),ship=sub>=2999?0:199;
+  $('#coSummary').innerHTML=`<b style="color:var(--maroon)">${cartCount()} item(s)</b> · Total <b style="color:var(--maroon)">${inr(sub+ship)}</b> ${ship?'incl. ₹199 shipping':'· FREE shipping'} · Delivery by ${deliveryDate(4)}`;
+  $('#placeBtn').textContent=`Place order · ${inr(sub+ship)}`;
+  $('#coMain').style.display='block';$('#coSuccess').style.display='none';
+  showModal('#coModal','#coBg');document.body.style.overflow='hidden';
+}
+$('#coForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),addr=$('#fAddr').value.trim(),city=$('#fCity').value.trim(),pin=$('#fPin').value.trim(),err=$('#coErr');
+  if(name.length<3)return err.textContent='Please enter your full name.';
+  if(!/^\d{10}$/.test(phone))return err.textContent='Please enter a valid 10-digit phone number.';
+  if(addr.length<10)return err.textContent='Please enter your full delivery address.';
+  if(!city)return err.textContent='Please enter your city.';
+  if(!/^\d{6}$/.test(pin))return err.textContent='Please enter a valid 6-digit pincode.';
+  err.textContent='';
+  const sub=cartSubtotal(),ship=sub>=2999?0:199,total=sub+ship;
+  const oid='KAV'+Date.now().toString().slice(-6);
+  const items=cart.map(i=>({...byId(i.id),qty:i.qty}));
+  const orders=JSON.parse(localStorage.getItem('kavya_orders')||'[]');
+  orders.push({oid,name,phone,city,pin,payMethod,total,items,at:new Date().toISOString()});
+  localStorage.setItem('kavya_orders',JSON.stringify(orders));
+  cart=[];saveCart();syncBadges();renderCart();
+  $('#coMain').style.display='none';
+  const s=$('#coSuccess');s.style.display='block';
+  s.innerHTML=`<div class="success"><div class="big-check">✓</div>
+    <div class="eyebrow" style="justify-content:center">Order confirmed</div>
+    <h3 style="margin-top:10px">Dhanyavaad, ${name.split(' ')[0]}!</h3>
+    <p style="color:var(--muted);margin:12px auto;max-width:460px;line-height:1.7">Your silk is being prepared in Elampillai. Order <b style="color:var(--maroon)">${oid}</b> · ${inr(total)} · <b>${payMethod}</b>${payMethod==='Cash on Delivery'?' — please keep cash ready at delivery':''}.<br>Expected delivery by <b style="color:var(--maroon)">${deliveryDate(4)}</b> to ${city} — ${pin}.</p>
+    <button class="btn btn-gold" id="succShop">Continue shopping</button></div>`;
+  $('#succShop').onclick=()=>{closeModal('#coModal','#coBg');document.querySelector('#shop').scrollIntoView({behavior:'smooth'});};
+  s.querySelectorAll('.petal').forEach(x=>x.remove());
+  const colors=['#c9a24b','#e8cf8f','#b81f4b','#e7a6b7','#5c1530'];
+  for(let i=0;i<42;i++){
+    const p=document.createElement('span');p.className='petal';
+    p.style.left=(Math.random()*96)+'%';p.style.background=colors[i%5];
+    p.style.animationDuration=(2.2+Math.random()*2.4)+'s';p.style.animationDelay=(Math.random()*0.7)+'s';
+    p.style.transform=`rotate(${Math.random()*180}deg)`;
+    s.appendChild(p);
+  }
+  toast('Order placed · '+oid);
+});
+
+/* ---------- FOCUS MODE ---------- */
+let focusIdx=0, focusTimer=null, wordTimer=null;
+const focusWords=['Breathe in…','Notice the sheen…','Feel the weave…','One colour. One drape.','This is your moment…','Let everything else wait…'];
+let wordIdx=0;
+function openFocus(id){
+  closeModal('#qvModal','#qvBg');
+  focusIdx=Math.max(0,PRODUCTS.findIndex(p=>p.id===id));
+  $('#focusMode').classList.add('on');document.body.style.overflow='hidden';
+  renderFocus();
+  clearInterval(wordTimer);
+  wordTimer=setInterval(()=>{wordIdx=(wordIdx+1)%focusWords.length;$('#focusWord').textContent=focusWords[wordIdx];},4200);
+}
+function closeFocus(){
+  $('#focusMode').classList.remove('on');document.body.style.overflow='';
+  clearInterval(wordTimer);
+}
+function renderFocus(){
+  const p=PRODUCTS[focusIdx];
+  $('#focusImg').src=p.img;$('#focusImg').alt=p.name;
+  $('#focusBg').style.backgroundImage=`url(${p.img})`;
+  $('#focusMode').style.setProperty('--glow',p.hex+'55');
+  $('#focusColl').textContent=p.collection+' · '+p.colour;
+  $('#focusName').textContent=p.name;
+  const off=Math.round((1-p.price/p.mrp)*100);
+  $('#focusPrice').innerHTML=`<s>${inr(p.mrp)}</s>${inr(p.price)} <span style="color:#7dd79b;font-size:15px">−${off}%</span>`;
+  $('#focusCount').textContent=(focusIdx+1)+' / '+PRODUCTS.length;
+  $('#focusAdd').onclick=()=>{addToCart(p.id,1);};
+  $('#focusBuy').onclick=()=>{addToCart(p.id,1,true);closeFocus();openCart();};
+}
+$('#focusPrev').addEventListener('click',()=>{focusIdx=(focusIdx-1+PRODUCTS.length)%PRODUCTS.length;renderFocus();});
+$('#focusNext').addEventListener('click',()=>{focusIdx=(focusIdx+1)%PRODUCTS.length;renderFocus();});
+$('#focusClose').addEventListener('click',closeFocus);
+$('#heroFocusBtn').addEventListener('click',()=>openFocus(heroIds[((heroIdx%heroIds.length)+heroIds.length)%heroIds.length]));
+const fStage=$('#focusStage');
+fStage.addEventListener('pointermove',e=>{
+  const r=fStage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  fStage.style.setProperty('--mx',(x*100)+'%');fStage.style.setProperty('--my',(y*100)+'%');
+  $('#focusCard').style.setProperty('--rx',((0.5-y)*8)+'deg');$('#focusCard').style.setProperty('--ry',((x-0.5)*10)+'deg');
+});
+fStage.addEventListener('pointerleave',()=>{$('#focusCard').style.setProperty('--rx','0deg');$('#focusCard').style.setProperty('--ry','0deg');});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeFocus();closeCart();closeModal('#qvModal','#qvBg');closeModal('#coModal','#coBg');}
+  if($('#focusMode').classList.contains('on')){
+    if(e.key==='ArrowRight')$('#focusNext').click();
+    if(e.key==='ArrowLeft')$('#focusPrev').click();
+  }
+});
+
+/* ---------- reveal on scroll ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting&&en.target.classList.add('in')),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- init ---------- */
+syncBadges();renderGrid();renderCart();
+</script>
+</body>
+</html>
