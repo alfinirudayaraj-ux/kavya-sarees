@@ -572,6 +572,7 @@ const inr=n=>'₹'+n.toLocaleString('en-IN');
 const byId=id=>PRODUCTS.find(p=>p.id===id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const SELLER_PHONE='919876543210'; /* TODO(owner): replace with your WhatsApp business number, country code + number, no '+' */
 /* ---------- state ---------- */
 let cart=JSON.parse(localStorage.getItem('kavya_cart')||'[]');       // [{id,qty}]
 let wish=new Set(JSON.parse(localStorage.getItem('kavya_wish')||'[]'));
@@ -838,8 +839,11 @@ function renderCart(){
     <div class="total-row"><span>Subtotal</span><span>${inr(sub)}</span></div>
     <div class="total-row"><span>Shipping</span><span>${ship?inr(ship):'FREE'}</span></div>
     <div class="total-row grand"><span>Total</span><span>${inr(sub+ship)}</span></div>
-    <button class="btn btn-gold" id="checkoutBtn" style="width:100%;justify-content:center;margin-top:14px">Proceed to Checkout →</button>`;
+    <button class="btn btn-gold" id="checkoutBtn" style="width:100%;justify-content:center;margin-top:14px">Proceed to Checkout →</button>
+    <a class="btn" id="waOrder" target="_blank" rel="noopener" href="#" style="width:100%;justify-content:center;margin-top:10px;background:#128C4B;color:#fff">💬 Order on WhatsApp</a>`;
   $('#checkoutBtn').onclick=openCheckout;
+  const waMsg='Hello Kavya Silks! I would like to order:\n'+cart.map(i=>{const p=byId(i.id);return `• ${p.id} ${p.name} x${i.qty} — ${inr(p.price*i.qty)}`;}).join('\n')+`\nTotal: ${inr(sub+ship)}`;
+  $('#waOrder').href='https://wa.me/'+SELLER_PHONE+'?text='+encodeURIComponent(waMsg);
   box.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{const it=cart.find(x=>x.id===b.dataset.ci);it.qty=Math.min(9,it.qty+1);saveCart();syncBadges();renderCart();});
   box.querySelectorAll('[data-cr]').forEach(b=>b.onclick=()=>{const it=cart.find(x=>x.id===b.dataset.cr);it.qty--;if(it.qty<1)cart=cart.filter(x=>x.id!==it.id);saveCart();syncBadges();renderCart();});
   box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart=cart.filter(x=>x.id!==b.dataset.rm);saveCart();syncBadges();renderCart();toast('Removed from basket');});
