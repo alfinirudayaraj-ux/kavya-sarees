@@ -1,10 +1,13 @@
-# Kavya Silks — 3D Saree Boutique
+# Kavya Silks — Liquid Glass Saree Boutique
 
 Live site: https://alfinirudayaraj-ux.github.io/kavya-sarees/
 
-A distraction-free 3D saree boutique with all 88 sarees in 3 collections
-(Mayura Peacock, Kanchipuram Heritage, Temple Bridal), search/filter/sort,
-3D quick-view, Focus Mode, basket, wishlist, checkout and WhatsApp ordering.
+A distraction-free saree boutique in a black / silver / white liquid-glass
+theme (transparent frosted-glass header, nav, cards and buttons with silver
+and white outlines). Completely static — nothing auto-moves or follows the
+cursor. All 88 sarees in 3 collections (Mayura Peacock, Kanchipuram Heritage,
+Temple Bridal), search/filter/sort, close-up quick-view, Focus Mode, basket,
+wishlist, checkout and WhatsApp ordering.
 
 ## Before you share it — 3 things to set YOUR values
 
